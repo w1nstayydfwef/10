@@ -1,0 +1,97 @@
+
+#include <iostream>
+#include <random>
+#include<cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main()
+{
+    setlocale(0, "");
+    srand(time(NULL));
+
+    int a = rand() % 10;
+    int b = rand() % 10;
+    int d = rand() % 10;
+
+
+
+
+    int i;
+    int y = 0;
+    int g, e, z{}, p = 0;
+    cout << "[1]Начать игру\n[2]Выйти\n";
+    cin >> i;
+    if (i == 1) {
+        g = 1;
+    }
+    else {
+        cout << "Вы вышли!";
+        exit(0);
+    }
+    system("cls");
+
+    cout << "Угадайте 3 числа\n";
+
+
+    int o = 3;
+    while (o > 0) {
+        cout << "У тебя [" << o << "|3]попыток угодать 1 цифру\n";
+        cout << "Ввиди первое число:\n";
+        cin >> g;
+        system("cls");
+
+        if (g == a) {
+            cout << "Молодец ты угадал, годай следущее\n";
+            cout << "У тебя [" << o << "|3]попыток угодать 2 цифру\n";
+            cout << "Ввиди второе число:\n";
+            cin >> e;
+            o = 3;
+            system("cls");
+            if (e == b) {
+                system("cls");
+                cout << "Молодец ты угадал, годай следущее\n";
+                cout << "У тебя [" << o << "|3]попыток угодать 3 цифру\n";
+                cout << "Ввиди третье число:\n";
+                cin >> z;
+                o = 3;
+                if (z == d) {
+                    system("cls");
+                    cout << "Молодец ты угадал,все числа !!!!!    \n";
+                    o = 0;
+
+                }
+                else {
+                    cout << "Не правельно\n";
+                    o = o - 1;
+                }
+            }
+            else {
+                cout << "Не правельно\n";
+                o = o - 1;
+            }
+        }
+        else
+        {
+            cout << "Не правельно\n";
+            o = o - 1;
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return 0;
+}
